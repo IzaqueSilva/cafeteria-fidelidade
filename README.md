@@ -243,6 +243,20 @@ O banco foi executado com MySQL 8.0 em Docker usando o usuário da aplicação (
 
 ![Tabelas do banco no DBeaver](docs/dbeaver-tabelas.png)
 
+#### Diagrama ER com os relacionamentos
+
+![Diagrama ER com nomes e cardinalidades dos relacionamentos](docs/diagrama-er.png)
+
+| Relacionamento | Leitura | Cardinalidade | Chave estrangeira | `on_delete` | Motivo |
+|---|---|---|---|---|---|
+| Cliente → Compra | um cliente **realiza** várias compras | 1:N | `compras_compra.cliente_id` | `PROTECT` | não apagar cliente com compras registradas |
+| Compra → ItemCompra | uma compra **contém** um ou mais itens | 1:N | `compras_itemcompra.compra_id` | `CASCADE` | o item não existe sem a compra |
+| Produto → ItemCompra | um produto **compõe** vários itens de compra | 1:N | `compras_itemcompra.produto_id` | `PROTECT` | não perder o histórico de vendas |
+| Cliente → Resgate | um cliente **efetua** vários resgates | 1:N | `resgates_resgate.cliente_id` | `PROTECT` | não apagar cliente com resgates registrados |
+| Produto → Resgate | um produto **é resgatado em** vários resgates (opcional) | 0..1:N | `resgates_resgate.produto_id` | `PROTECT` | não perder o histórico de resgates |
+
+#### Diagrama gerado no DBeaver
+
 ![Diagrama ER no DBeaver](docs/dbeaver-diagrama.png)
 
 Validações executadas no ambiente local:
